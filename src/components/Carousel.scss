@@ -1,0 +1,389 @@
+// Light Mode
+$colorPrimary: #005AA3;
+$colorPrimaryHover: #003662;
+$colorFocus: #337BB5;
+$colorBgLight: #e7f0f6;
+$colorBorder: #9293A4;
+$colorBorderLight: #E1E2E5;
+$colorText: #4B4E62;
+$colorWhite: #fff;
+$colorActive: #003662;
+
+// Dark Mode
+$colorDarkBg: #151926;
+$colorDarkText: #F0F0F2;
+$colorDarkPrimary: #99BDDA;
+$colorDarkPrimaryLight: #D0E1EE;
+$colorDarkBorder: #34394C;
+$colorDarkBgHover: #2e3341;
+$colorDarkActive: #E7F0F6;
+
+// Misc
+$transitionDefault: 0.15s ease;
+$focusOutline: 2px solid $colorFocus;
+$focusOffset: 2px;
+
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.carouselHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1em;
+}
+
+.carouselHeader_title {
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 2.875rem;
+
+    @media (min-width: 768px) {
+        font-size: 2rem;
+    }
+}
+
+.carouselHeader_actionButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: $colorPrimary;
+    transition: $transitionDefault;
+
+    .icon {
+        transform: rotate(180deg);
+        padding-top: 3px;
+    }
+
+    &:hover {
+        color: $colorPrimaryHover;
+    }
+}
+
+.carouselArrows {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.carouselArrows_button {
+    border-radius: 50%;
+    border: 1px solid $colorBorder;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: $transitionDefault;
+    background-color: $colorWhite;
+    color: $colorPrimary;
+
+    &:hover {
+        background-color: $colorBgLight;
+        border-color: $colorPrimary;
+    }
+
+    &:focus-visible {
+        outline: $focusOutline;
+        outline-offset: $focusOffset;
+    }
+}
+
+.carouselArrows_button-next {
+    transform: rotate(180deg);
+}
+
+.container {
+    overflow: hidden;
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4.5rem;
+    background: linear-gradient(to right, $colorWhite, transparent);
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+}
+
+@media (max-width: 639px) {
+    .container[data-fade="true"]::before {
+        opacity: 1;
+    }
+}
+
+.container::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4.5rem;
+    background: linear-gradient(to left, $colorWhite, transparent);
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.container[data-fade="true"]::after {
+    opacity: 1;
+}
+
+.carouselSlides {
+    display: flex;
+}
+
+.carouselSlides_slide {
+    flex-shrink: 0;
+    width: calc(100% / var(--slides-per-view));
+    min-height: 10.25rem;
+    border: 1px solid $colorBorderLight;
+    border-radius: 0.25rem;
+    padding: 1rem;
+    margin-right: calc(var(--slide-gap-rem, 1) * 1rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: $colorText;
+    box-sizing: border-box;
+}
+
+.carouselSlides_slideIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carouselSlides_slideIcon img {
+    width: 2rem;
+    height: 2rem;
+}
+
+.carouselSlides_slideContent {
+    text-align: center;
+}
+
+.carouselFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.5rem;
+
+    &-centered {
+        justify-content: center;
+    }
+}
+
+.carouselIndicators {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.carouselIndicators_button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background-color: $colorWhite;
+    transition: $transitionDefault;
+    border: 0;
+    color: $colorPrimary;
+
+    &-next {
+        transform: rotate(180deg);
+    }
+
+    &:hover {
+        background-color: $colorBgLight;
+    }
+
+    &:focus-visible {
+        outline: $focusOutline;
+        outline-offset: $focusOffset;
+    }
+}
+
+.carouselDots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3125rem;
+    padding: 0.5rem;
+}
+
+.carouselDots_dot {
+    width: 2rem;
+    height: 0.625rem;
+    border-radius: 0.5rem;
+    background-color: #fff;
+    border: 1px solid #005AA3;
+    cursor: pointer;
+    transition: 0.15s ease;
+
+    &:hover {
+        border-color: #004277;
+    }
+
+    &:active {
+        background-color: #003662;
+        border-color: #003662;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #337BB5;
+        outline-offset: 2px;
+    }
+
+    @media (min-width: 768px) {
+        width: 1.375rem;
+        height: 0.5rem;
+    }
+}
+
+.carouselDots_dot.active {
+    background-color: #005AA3;
+
+    &:hover {
+        border-color: #005AA3;
+    }
+
+    &:active {
+        background-color: #003662;
+        border-color: #003662;
+    }
+}
+
+.carouselCounter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.carouselCounter_current {
+    font-weight: 700;
+    color: $colorPrimary;
+}
+
+[data-theme="dark"] {
+    .carousel {
+        background-color: $colorDarkBg;
+        color: $colorDarkText;
+    }
+
+    .carouselArrows_button {
+        background-color: $colorDarkBg;
+        border-color: $colorDarkText;
+        color: $colorDarkText;
+
+        &:hover {
+            background-color: $colorDarkBg;
+            border-color: $colorDarkPrimary;
+            color: $colorDarkPrimary;
+        }
+
+        &:focus-visible {
+            outline-color: $colorDarkPrimary;
+        }
+    }
+
+    .carouselHeader_actionButton {
+        color: $colorDarkPrimary;
+        transition: $transitionDefault;
+
+        &:hover {
+            color: $colorDarkActive;
+        }
+    }
+
+    .container::before {
+        background: linear-gradient(to right, $colorDarkBg, transparent);
+    }
+
+    .container::after {
+        background: linear-gradient(to left, $colorDarkBg, transparent);
+    }
+
+    .carouselSlides_slide {
+        border-color: $colorDarkBorder;
+        background-color: $colorDarkBg;
+        color: $colorDarkText;
+    }
+
+    .carouselIndicators_button {
+        background-color: $colorDarkBg;
+        color: $colorDarkText;
+
+        &:hover {
+            background-color: $colorDarkBgHover;
+        }
+
+        &:focus-visible {
+            outline-color: $colorDarkPrimary;
+        }
+    }
+
+    .carouselDots_dot {
+        background-color: $colorDarkBg;
+        border-color: $colorDarkPrimary;
+        transition: $transitionDefault;
+
+        &:hover {
+            border-color: $colorDarkPrimaryLight;
+        }
+
+        &:active {
+            background-color: $colorDarkActive;
+            border-color: $colorDarkActive;
+        }
+
+        &:focus-visible {
+            outline-color: $colorDarkPrimary;
+        }
+    }
+
+    .carouselDots_dot.active {
+        background-color: $colorDarkPrimary;
+        border-color: $colorDarkPrimary;
+
+        &:hover {
+            border-color: $colorDarkPrimary;
+        }
+
+        &:active {
+            background-color: $colorDarkActive;
+            border-color: $colorDarkActive;
+        }
+    }
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
